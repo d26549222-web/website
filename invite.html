@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>You're invited to Tapwise</title>
+<title>Tapwise</title>
 <style>
 :root { color-scheme: light dark; --text:#1d1d1f; --muted:#6e6e73; --bg:#ffffff; --accent:#0d855c; --card:#f2f7f4; }
 @media (prefers-color-scheme: dark) { :root { --text:#f5f5f7; --muted:#a1a1a6; --bg:#000000; --accent:#24a06c; --card:#111a15; } }
@@ -25,35 +25,15 @@ footer a { color:var(--muted); margin:0 8px; }
 </head>
 <body>
 <main>
-<h1>You're invited to Tapwise</h1>
-<p>A friend invited you to Tapwise. Join with their code and you both get a free week of Pro.</p>
-<div id="code" class="code" hidden></div>
-<a id="open" class="button" href="#">Open in Tapwise</a>
-<a id="store" class="button second" href="#" hidden>Get Tapwise on the App Store</a>
-<ol>
-<li>No Tapwise yet? Get it from the App Store (iPhone).</li>
-<li>Sign in, then come back here and tap <b>Open in Tapwise</b>, or type the code under Invite a friend.</li>
-</ol>
-<p id="broken" hidden>This link is incomplete. Ask your friend to send it again.</p>
+<h1>Tapwise</h1>
+<p>Record or import a lecture and get clear notes, a quiz and flashcards.</p>
+<a id="store" class="button" href="https://apps.apple.com/app/id6832098957">Get Tapwise on the App Store</a>
 <footer><a href="index.html">Tapwise</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></footer>
 </main>
 <script>
-// The App Store page.
-var APP_STORE_URL = "https://apps.apple.com/app/id6832098957";
-var code = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z2-9]/g, "");
-var open = document.getElementById("open");
-if (code.length >= 6 && code.length <= 12) {
-  open.href = "studyapp://invite/" + code;
-  var box = document.getElementById("code"); box.textContent = code; box.hidden = false;
-} else {
-  open.hidden = true;
-  document.getElementById("broken").hidden = false;
-}
-if (APP_STORE_URL) {
-  var store = document.getElementById("store");
-  store.href = APP_STORE_URL;
-  store.hidden = false;
-}
+var store = document.getElementById("store");
+store.href = "https://apps.apple.com/app/id6832098957";
+store.hidden = false;
 </script>
 </body>
 </html>
